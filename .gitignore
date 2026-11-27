@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  witter · ignore rules
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Go build output (the Makefile builds into bin/)
+/bin/
+/api
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binaries, coverage and profiling output
+*.test
+*.out
+coverage.*
+*.coverprofile
+*.prof
+
+# Go workspace files (go.mod / go.sum are tracked on purpose)
+go.work
+go.work.sum
+
+# Dependencies (uncomment if you vendor them)
+# vendor/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Docker overrides and local database data
+docker-compose.override.yml
+compose.override.yml
+pgdata/
+postgres-data/
+*.log
+
+# Editor, backup and OS noise
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+.opencode

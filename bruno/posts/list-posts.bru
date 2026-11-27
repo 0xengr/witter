@@ -1,0 +1,16 @@
+meta {
+  name: List Posts
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/users/{{handle}}/posts
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.posts: isDefined
+}

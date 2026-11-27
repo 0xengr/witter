@@ -1,0 +1,16 @@
+docs {
+  # Witter API
+
+  Open this folder in Bruno with **Open Collection → bruno/**.
+
+  Run requests in collection order: `Create User` captures the bearer token
+  from `POST /users`, then `Create Post` reuses it automatically.
+
+  Start the API first with `make run` (it listens on :8081 by default).
+  Change `baseUrl` / `handle` here to target another server or user.
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:8081
+  handle: alice
+}

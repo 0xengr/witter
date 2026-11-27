@@ -1,0 +1,30 @@
+meta {
+  name: Create Post
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/posts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "body": "Hello from Bruno"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.body: eq Hello from Bruno
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Create User
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "handle": "{{handle}}"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body && body.token) bru.setVar("token", body.token);
+}
+
+assert {
+  res.status: eq 201
+  res.body.handle: eq {{handle}}
+  res.body.token: isDefined
+}
